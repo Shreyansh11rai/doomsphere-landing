@@ -8,77 +8,77 @@ import { brand } from "@/config/brand.config";
 import { IoCall } from "react-icons/io5";
 
 const MESSAGE_TEMPLATES = {
-  "custom-websites":
-    "I want a professional website that makes our business easier to trust and easier to contact.",
-  "whatsapp-automation":
-    "I want to answer customer questions faster and automate routine WhatsApp follow-ups.",
-  "business-automation":
-    "I want to reduce repeat manual work and keep our team more organised.",
+	"custom-websites":
+		"I want a professional website that makes our business easier to trust and easier to contact.",
+	"whatsapp-automation":
+		"I want to answer customer questions faster and automate routine WhatsApp follow-ups.",
+	"business-automation":
+		"I want to reduce repeat manual work and keep our team more organised.",
 };
 
 export function GlobalEnquiryWidget() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [selectedService, setSelectedService] = useState(
-    SERVICES_DATA[0]?.slug ?? "custom-websites",
-  );
-  const [statusMessage, setStatusMessage] = useState("");
+	const [isOpen, setIsOpen] = useState(false);
+	const [selectedService, setSelectedService] = useState(
+		SERVICES_DATA[0]?.slug ?? "custom-websites",
+	);
+	const [statusMessage, setStatusMessage] = useState("");
 
-  const messageTemplate = useMemo(
-    () =>
-      MESSAGE_TEMPLATES[selectedService as keyof typeof MESSAGE_TEMPLATES] ??
-      "",
-    [selectedService],
-  );
+	const messageTemplate = useMemo(
+		() =>
+			MESSAGE_TEMPLATES[selectedService as keyof typeof MESSAGE_TEMPLATES] ??
+			"",
+		[selectedService],
+	);
 
-  // async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-  //   event.preventDefault();
-  //   const form = new FormData(event.currentTarget);
-  //   const payload = {
-  //     name: String(form.get("name") ?? ""),
-  //     email: String(form.get("email") ?? ""),
-  //     mobileNumber: String(form.get("mobileNumber") ?? ""),
-  //     companyName: String(form.get("companyName") ?? ""),
-  //     message: String(form.get("message") ?? ""),
-  //     serviceId: selectedService,
-  //     messageTemplate,
-  //   };
+	// async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+	//   event.preventDefault();
+	//   const form = new FormData(event.currentTarget);
+	//   const payload = {
+	//     name: String(form.get("name") ?? ""),
+	//     email: String(form.get("email") ?? ""),
+	//     mobileNumber: String(form.get("mobileNumber") ?? ""),
+	//     companyName: String(form.get("companyName") ?? ""),
+	//     message: String(form.get("message") ?? ""),
+	//     serviceId: selectedService,
+	//     messageTemplate,
+	//   };
 
-  //   const result = await submitEnquiry(payload);
-  //   setStatusMessage(result.message);
-  //   setIsOpen(false);
-  // }
+	//   const result = await submitEnquiry(payload);
+	//   setStatusMessage(result.message);
+	//   setIsOpen(false);
+	// }
 
-  return (
-    <div className="fixed bottom-4 right-4 z-[70] flex items-center gap-2">
-      <Button href={`tel:${brand.contactNumber}`} variant="secondary">
-        <IoCall /> {brand.contactNumber}
-      </Button>
-      <Button href="/contact-us">Enquiry</Button>
+	return (
+		<div className="fixed bottom-4 right-4 z-[70] flex items-center gap-2">
+			<Button href={`tel:${brand.contactNumber.find(e => e.active && e.call)}`} variant="secondary">
+				<IoCall /> {brand.contactNumber.find(e => e.active && e.call)}
+			</Button>
+			<Button href="/contact-us">Enquiry</Button>
 
-      {isOpen && (
-        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/40 py-10 px-4 backdrop-blur-sm">
-          <div className="ui-modal max-h-[90vh] max-w-2xl overflow-y-auto p-6">
-            <div className=" w-full">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className="text-sm font-semibold text-primary">
-                    Global enquiry
-                  </p>
-                  <h3 className="mt-2 text-xl font-semibold text-foreground">
-                    Tell us where you need help.
-                  </h3>
-                </div>
-                <Button
-                  type="button"
-                  onClick={() => setIsOpen(false)}
-                  variant="ghost"
-                >
-                  Close
-                </Button>
-              </div>
-            </div>
+			{isOpen && (
+				<div className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/40 py-10 px-4 backdrop-blur-sm">
+					<div className="ui-modal max-h-[90vh] max-w-2xl overflow-y-auto p-6">
+						<div className=" w-full">
+							<div className="flex items-start justify-between gap-4">
+								<div>
+									<p className="text-sm font-semibold text-primary">
+										Global enquiry
+									</p>
+									<h3 className="mt-2 text-xl font-semibold text-foreground">
+										Tell us where you need help.
+									</h3>
+								</div>
+								<Button
+									type="button"
+									onClick={() => setIsOpen(false)}
+									variant="ghost"
+								>
+									Close
+								</Button>
+							</div>
+						</div>
 
-            {/* <form
+						{/* <form
               onSubmit={handleSubmit}
               className="mt-6 grid gap-4 sm:grid-cols-2"
             >
@@ -155,14 +155,14 @@ export function GlobalEnquiryWidget() {
               </Button>
             </form> */}
 
-            {statusMessage && (
-              <p className="mt-4 text-sm font-semibold text-success">
-                {statusMessage}
-              </p>
-            )}
-          </div>
-        </div>
-      )}
-    </div>
-  );
+						{statusMessage && (
+							<p className="mt-4 text-sm font-semibold text-success">
+								{statusMessage}
+							</p>
+						)}
+					</div>
+				</div>
+			)}
+		</div>
+	);
 }
